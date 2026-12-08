@@ -7,7 +7,14 @@
 })();
 
 document.addEventListener('DOMContentLoaded', async () => {
-  await initSession();
+  const user = await initSession();
+
+  // Already signed in? Skip the form and go straight to the dashboard.
+  const onLoginPage = !!document.getElementById('loginForm');
+  if (user && onLoginPage) {
+    location.replace(user.role === 'patient' ? 'app/patient-portal.html' : 'app/dashboard.html');
+    return;
+  }
 
   const loginForm = document.getElementById('loginForm');
   if (loginForm) {
