@@ -9,69 +9,45 @@
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
+  <a class="visually-hidden" href="#viewRoot">Skip to content</a>
+
+  <div class="app" id="dashRoot">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
       <a href="../index.html" class="brand">AL SHIFA<span>HOSPITAL</span></a>
-      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">&#9776;</button>
-      <nav class="nav-links" id="siteNav">
-        <a href="dashboard.html" class="active">Dashboard</a>
-        <a href="../services.html">Services</a>
-        <a href="../contact.html">Contact Us</a>
-        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
+      <nav aria-label="Modules">
+        <a href="#overview" data-view="overview">Overview</a>
+        <a href="#opd" data-view="opd">OPD</a>
+        <a href="#admission-discharge" data-view="admission-discharge">Admission</a>
+        <a href="#wards-beds" data-view="wards-beds">Wards &amp; Beds</a>
+        <a href="#lab-tests" data-view="lab-tests">Lab Tests</a>
+        <a href="#pharmacy" data-view="pharmacy">Pharmacy</a>
+        <a href="#final-bill" data-view="final-bill">Final Bill</a>
+        <a href="#inquiries" data-view="inquiries">Service inquiries</a>
+        <a href="#contacts" data-view="contacts">Contact messages</a>
+        <a href="#profile" data-view="profile">Profile</a>
       </nav>
-    </div>
-  </header>
+    </aside>
 
-  <main class="container dash-main" id="dashRoot">
-    <!-- Skeleton shown until the session is verified, so protected content never flashes -->
-    <div id="dashLoading" class="dash-skeleton" role="status" aria-live="polite">
-      <span class="visually-hidden">Checking your session...</span>
-      <div class="skeleton-line skeleton-title"></div>
-      <div class="skeleton-line"></div>
-      <div class="grid grid-3">
-        <div class="card skeleton-card"></div>
-        <div class="card skeleton-card"></div>
-        <div class="card skeleton-card"></div>
-      </div>
-    </div>
-
-    <div id="dashContent" hidden>
-      <section class="dash-welcome">
-        <p class="eyebrow" id="roleLabel">Dashboard</p>
-        <h1 id="welcomeTitle">Welcome back</h1>
-        <p id="welcomeText">Here is a quick overview of your hospital account.</p>
-      </section>
-
-      <div id="dashAlert" class="alert" role="status" aria-live="polite"></div>
-
-      <section class="section dash-section" aria-labelledby="accountHeading">
-        <h2 id="accountHeading">Your account</h2>
-        <div class="grid grid-3">
-          <div class="card stat-card">
-            <span class="stat-label">Name</span>
-            <span class="stat-value" id="userName">-</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Role</span>
-            <span class="stat-value" id="userRole">-</span>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Hospital</span>
-            <span class="stat-value" id="userHospital">-</span>
-          </div>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-outline btn-sm nav-toggle-app" id="menuBtn" aria-expanded="false" aria-controls="sidebar">Menu</button>
+        <div class="topbar-user">
+          <span id="topUser">Loading...</span>
+          <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Logout</button>
         </div>
-      </section>
+      </header>
 
-      <section class="section dash-section" aria-labelledby="quickHeading">
-        <h2 id="quickHeading">Quick links</h2>
-        <div class="grid grid-3" id="quickLinks"></div>
-      </section>
+      <div id="dashLoading" class="dash-skeleton" role="status" aria-live="polite">
+        <span class="visually-hidden">Checking your session...</span>
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-line"></div>
+      </div>
+
+      <main id="viewRoot" tabindex="-1" hidden></main>
     </div>
-  </main>
+  </div>
 
-  <footer class="site-footer">
-    <div class="footer-bottom">&copy; 2025 AL SHIFA HOSPITAL. All rights reserved.</div>
-  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="../assets/js/common.js" defer></script>
   <script src="../assets/js/dashboard.js" defer></script>
