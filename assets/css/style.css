@@ -62,6 +62,7 @@ p { margin: 0 0 1rem; }
 }
 .btn:hover { background: var(--primary-dark); text-decoration: none; color: #fff; }
 .btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
 .btn-outline:hover { background: var(--primary); color: #fff; }
 .btn-accent { background: var(--accent); color: #111; }
@@ -70,6 +71,8 @@ p { margin: 0 0 1rem; }
 .btn-danger:hover { background: #b91c1c; }
 .btn-sm { padding: .35rem .7rem; font-size: .82rem; }
 .btn-block { width: 100%; text-align: center; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.btn[aria-busy="true"] { cursor: progress; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -130,10 +133,13 @@ p { margin: 0 0 1rem; }
 .field input, .field select, .field textarea {
   width: 100%; padding: .65rem .8rem; border: 1px solid #cbd5e1;
   border-radius: 8px; font: inherit; background: #fff;
+  transition: border-color .2s, box-shadow .2s;
 }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: #94a3b8; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: 2px solid var(--primary); border-color: transparent;
 }
+.field input[aria-invalid="true"] { border-color: var(--danger); }
 .field textarea { min-height: 120px; resize: vertical; }
 .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
 
@@ -223,7 +229,6 @@ tr:hover td { background: #fafafa; }
 .cta-band { background: var(--primary-dark); color: #fff; padding: 3rem 0; text-align: center; }
 .cta-band h2 { color: #fff; }
 .detail-hero { padding: 4rem 0; }
-.btn:disabled { opacity: .6; cursor: not-allowed; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 /* ---------- Module detail pages (hospital modules) ---------- */
@@ -234,9 +239,34 @@ tr:hover td { background: #fafafa; }
 }
 .module-hero .hero-actions { margin-top: 1.25rem; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+/* ---------- Dashboard (protected area) ---------- */
+.dash-main { padding: 2.5rem 0 3rem; min-height: 60vh; }
+.dash-welcome { margin-bottom: 1.5rem; }
+.dash-welcome h1 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); color: var(--primary-dark); }
+.dash-welcome p:not(.eyebrow) { color: var(--muted); }
+.dash-welcome .eyebrow { color: var(--primary); opacity: 1; }
+.dash-section { padding: 2rem 0 0; }
+.dash-section h2 { font-size: 1.2rem; color: var(--text); margin-bottom: 1rem; }
+.stat-card { display: flex; flex-direction: column; gap: .25rem; border-left: 5px solid var(--primary); }
+.stat-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.stat-value { font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.empty-state { color: var(--muted); background: var(--card); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); margin: 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
+[hidden] { display: none !important; }
+
+/* Skeleton loader: reserves space so the page does not shift when content arrives */
+.dash-skeleton { min-height: 420px; }
+.skeleton-line {
+  height: 14px; border-radius: 6px; margin-bottom: 1rem; width: 60%;
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+}
+.skeleton-title { height: 28px; width: 45%; margin-top: .5rem; }
+.skeleton-card { min-height: 110px; background: linear-gradient(90deg, #f1f5f9 25%, #f8fafc 50%, #f1f5f9 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite linear; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 /* ---------- Print ---------- */
 @media print {
@@ -258,4 +288,8 @@ tr:hover td { background: #fafafa; }
   .hero { padding: 3.5rem 0; }
   .feature-photo { height: 160px; }
   .module-hero-img { height: 220px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
