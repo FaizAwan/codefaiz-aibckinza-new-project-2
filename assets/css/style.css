@@ -226,6 +226,14 @@ tr:hover td { background: #fafafa; }
 .btn:disabled { opacity: .6; cursor: not-allowed; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
+/* ---------- Module detail pages (hospital modules) ---------- */
+.module-hero { align-items: center; }
+.module-hero-img {
+  width: 100%; height: 320px; object-fit: cover;
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.module-hero .hero-actions { margin-top: 1.25rem; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
@@ -249,4 +257,5 @@ tr:hover td { background: #fafafa; }
   .nav-links.open { display: flex; }
   .hero { padding: 3.5rem 0; }
   .feature-photo { height: 160px; }
+  .module-hero-img { height: 220px; }
 }
