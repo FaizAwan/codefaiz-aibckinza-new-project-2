@@ -17,13 +17,16 @@ if ($row = $s->fetch()) {
     if (password_verify($d['password'], $row['password_hash'])) {
         session_regenerate_id(true);
         $_SESSION['user'] = ['id' => (int) $row['id'], 'name' => $row['name'], 'role' => 'superadmin', 'tenant_id' => null];
-        json_out(['ok' => true, 'redirect' => '../superadmin/index.html']);
+        json_out(['ok' => true, 'redirect' => 'superadmin/index.html']);
     }
     json_error('Email or password is incorrect.', 401);
 }
 
 // 2) Hospital user (admin, doctor, nurse, lab, pharmacist, cashier, patient)
-$u = $pdo->prepare('SELECT id, tenant_id, full_name, password_hash, role, patient_id, is_active FROM users WHERE email = ?');
+$u = $pdo->prepare(
+    'SELECT u.id, u.tenant_id, u.full_name, u.password_hash, u.role, u.patient_id, u.is_active, t.hospital_name
+     FROM users u LEFT JOIN tenants t ON t.id = u.tenant_id WHERE u.email = ?'
+);
 $u->execute([$email]);
 $user = $u->fetch();
 if (!$user || !password_verify($d['password'], $user['password_hash'])) {
@@ -47,8 +50,9 @@ $_SESSION['user'] = [
     'role' => $user['role'],
     'tenant_id' => (int) $user['tenant_id'],
     'patient_id' => $user['patient_id'] ? (int) $user['patient_id'] : null,
+    'hospital_name' => $user['hospital_name'],
 ];
 
-// Paths are relative to the calling page (login.html sits at the project root).
-$redirect = $user['role'] === 'patient' ? 'app/patient-portal.html' : 'app/dashboard.html';
-json_out(['ok' => true, 'redirect' => $redirect]);
+// Every role lands on the dashboard, which shows role-aware quick links.
+// Path is relative to login.html (project root).
+json_out(['ok' => true, 'redirect' => 'app/dashboard.html']);

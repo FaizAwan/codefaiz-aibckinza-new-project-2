@@ -6,13 +6,16 @@
   }
 })();
 
+// Single destination for every role after login (relative to login.html at the project root).
+const DASHBOARD_URL = 'app/dashboard.html';
+
 document.addEventListener('DOMContentLoaded', async () => {
   const user = await initSession();
 
   // Already signed in? Skip the form and go straight to the dashboard.
   const onLoginPage = !!document.getElementById('loginForm');
   if (user && onLoginPage) {
-    location.replace(user.role === 'patient' ? 'app/patient-portal.html' : 'app/dashboard.html');
+    location.replace(DASHBOARD_URL);
     return;
   }
 
@@ -56,7 +59,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           body: { email: emailInput.value.trim(), password: passInput.value },
         });
         showAlert(alertBox, 'Login successful. Opening your dashboard...', 'success');
-        location.href = data.redirect;
+        // Prefer the server's redirect; fall back to the dashboard.
+        location.href = data.redirect || DASHBOARD_URL;
       } catch (err) {
         showAlert(alertBox, err.message, 'error');
         passInput.value = '';
@@ -94,7 +98,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             method: 'POST',
             body: { email: f.email.value, password: f.password.value },
           });
-          setTimeout(() => location.href = login.redirect, 900);
+          setTimeout(() => location.href = login.redirect || DASHBOARD_URL, 900);
         } catch (_) {
           setTimeout(() => location.href = 'login.html', 1500);
         }

@@ -35,7 +35,7 @@
       { label: 'Final billing', href: '../module-detail.html?module=final-bill', text: 'Create and print final bills.' },
     ],
     patient: [
-      { label: 'Patient portal', href: '../service-detail.html?service=patient-portal', text: 'View your visits and bills.' },
+      { label: 'My services', href: '../services.html', text: 'Explore the services available to you.' },
     ],
     superadmin: [
       { label: 'Services', href: '../services.html', text: 'Review the service catalogue.' },
@@ -90,6 +90,7 @@
 
   async function checkSession() {
     try {
+      // me.php returns { ok, user, csrf }. user is null when signed out.
       const res = await fetch(API('auth/me.php'), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.user) {
