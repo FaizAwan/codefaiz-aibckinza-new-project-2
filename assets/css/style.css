@@ -82,13 +82,43 @@ p { margin: 0 0 1rem; }
 .hero .btn-outline:hover { background: #fff; color: var(--primary-dark); }
 .hero-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.5rem; }
 
+/* Hero with a professional background photo and a teal overlay for readability */
+.hero-photo {
+  background:
+    linear-gradient(135deg, rgba(15,118,110,.92) 0%, rgba(13,148,136,.82) 55%, rgba(20,184,166,.78) 100%),
+    url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+}
+
 /* ---------- Cards ---------- */
 .card {
   background: var(--card); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 1.4rem;
 }
 .card h3 { color: var(--primary-dark); }
-.card .icon { font-size: 1.8rem; margin-bottom: .5rem; }
+
+/* Feature card with a professional photo at the top */
+.feature-card { padding: 0; overflow: hidden; }
+.feature-card h3, .feature-card p { padding: 0 1.4rem; }
+.feature-card h3 { margin-top: 1.1rem; }
+.feature-card p { margin-bottom: 1.4rem; }
+.feature-photo {
+  width: 100%; height: 190px; object-fit: cover;
+  transition: transform .4s ease;
+}
+.feature-card:hover .feature-photo { transform: scale(1.04); }
+
+/* Clean line icons (SVG) inside a soft round badge (used by other pages) */
+.card .icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: #ccfbf1; color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: .9rem;
+}
+.card .icon svg {
+  width: 26px; height: 26px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
 .stat { background: var(--card); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); border-left: 5px solid var(--primary); }
 .stat .label { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
 .stat .value { font-size: 1.9rem; font-weight: 800; margin-top: .2rem; }
@@ -171,4 +201,5 @@ tr:hover td { background: #fafafa; }
   .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; }
   .nav-links.open { display: flex; }
   .hero { padding: 3.5rem 0; }
+  .feature-photo { height: 160px; }
 }
