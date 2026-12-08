@@ -1,2 +1,5 @@
-# codefaiz-aibckinza-new-project-2
-hospitalmanagmentsystem by kinzaarsalan
+# hospitalmanagmentsystem
+
+Built by **kinzaarsalan** with CodeFaiz Studio.
+
+Live website: https://smartestdeveloper.tech/aibckinza/new-project-2/

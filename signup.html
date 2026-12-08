@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up - CodeFaiz HMS</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">CodeFaiz<span>HMS</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="card form-card">
+      <h2>Create your hospital account</h2>
+      <p>Start with a 30-day free trial. Then PKR 6,000 per month.</p>
+      <div id="alert" class="alert" role="status"></div>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="hospital_name">Hospital name</label><input id="hospital_name" name="hospital_name" required></div>
+        <div class="field"><label for="owner_name">Your full name</label><input id="owner_name" name="owner_name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+        <div class="field"><label for="password">Password (min 8 characters)</label><input id="password" name="password" type="password" minlength="8" required autocomplete="new-password"></div>
+        <button class="btn btn-block" type="submit">Sign up</button>
+      </form>
+      <p style="margin-top:1rem;text-align:center">Already registered? <a href="login.html">Login</a></p>
+    </div>
+  </main>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>
