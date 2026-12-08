@@ -239,6 +239,26 @@ tr:hover td { background: #fafafa; }
 }
 .module-hero .hero-actions { margin-top: 1.25rem; }
 
+/* ---------- Features page ---------- */
+.features-hero { padding: 4.5rem 0; }
+.features-hero h1 { font-size: clamp(2rem, 4.2vw, 3rem); max-width: 22ch; }
+.hero-actions-center { justify-content: center; }
+.section-alt { background: #eef5f5; }
+.module-grid, .role-grid { list-style: none; padding: 0; margin: 0; }
+.module-card, .role-card { display: flex; flex-direction: column; height: 100%; transition: transform .2s, box-shadow .2s; }
+.module-card:hover, .role-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,.12); }
+.module-card h3, .role-card h3 { color: var(--primary-dark); }
+.module-card p, .role-card p { color: var(--muted); }
+.module-link { margin-top: auto; font-weight: 600; color: var(--primary); }
+.module-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.role-card-wide { grid-column: 1 / -1; }
+.saas-card {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;
+  border-left: 5px solid var(--accent);
+}
+.saas-card > div { flex: 1 1 360px; }
+.saas-card p { margin-bottom: .5rem; }
+
 /* ---------- Dashboard (protected area) ---------- */
 .dash-main { padding: 2.5rem 0 3rem; min-height: 60vh; }
 .dash-welcome { margin-bottom: 1.5rem; }
@@ -286,6 +306,7 @@ tr:hover td { background: #fafafa; }
   .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; }
   .nav-links.open { display: flex; }
   .hero { padding: 3.5rem 0; }
+  .features-hero { padding: 3rem 0; }
   .feature-photo { height: 160px; }
   .module-hero-img { height: 220px; }
 }
