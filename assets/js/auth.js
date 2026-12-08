@@ -9,13 +9,22 @@
 // Single destination for every role after login (relative to login.html at the project root).
 const DASHBOARD_URL = 'app/dashboard.html';
 
+// Return URL support: dashboard sends guests to login.html?next=app/dashboard.html#wards-beds.
+// Only same-site relative paths are accepted, so this cannot be used as an open redirect.
+function safeNextUrl() {
+  const next = new URLSearchParams(location.search).get('next') || '';
+  if (!/^[a-zA-Z0-9_\-\/]+\.html(#[a-zA-Z0-9_\-]*)?$/.test(next)) return null;
+  if (next.startsWith('/') || next.includes('..')) return null;
+  return next;
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   const user = await initSession();
 
-  // Already signed in? Skip the form and go straight to the dashboard.
+  // Already signed in? Skip the form and go straight to the requested page or dashboard.
   const onLoginPage = !!document.getElementById('loginForm');
   if (user && onLoginPage) {
-    location.replace(DASHBOARD_URL);
+    location.replace(safeNextUrl() || DASHBOARD_URL);
     return;
   }
 
@@ -59,8 +68,8 @@ document.addEventListener('DOMContentLoaded', async () => {
           body: { email: emailInput.value.trim(), password: passInput.value },
         });
         showAlert(alertBox, 'Login successful. Opening your dashboard...', 'success');
-        // Prefer the server's redirect; fall back to the dashboard.
-        location.href = data.redirect || DASHBOARD_URL;
+        // Return to the page the user asked for, otherwise the server's redirect.
+        location.href = safeNextUrl() || data.redirect || DASHBOARD_URL;
       } catch (err) {
         showAlert(alertBox, err.message, 'error');
         passInput.value = '';
