@@ -149,6 +149,18 @@ p { margin: 0 0 1rem; }
 .alert-success { background: #dcfce7; color: #14532d; }
 .alert-error { background: #fee2e2; color: #7f1d1d; }
 
+/* Connection status banner: shown when the PHP server is not reachable */
+.connection-banner {
+  background: #fef3c7; color: #78350f; border-bottom: 3px solid #f59e0b;
+  padding: .85rem 1.2rem; font-size: .95rem; line-height: 1.5;
+  text-align: center;
+}
+.connection-banner[hidden] { display: none; }
+.connection-banner strong { display: block; margin-bottom: .15rem; }
+@media (min-width: 700px) {
+  .connection-banner strong { display: inline; margin-right: .35rem; margin-bottom: 0; }
+}
+
 /* ---------- App shell (dashboard) ---------- */
 .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
 .sidebar { background: #0f3d3a; color: #d1fae5; padding: 1.2rem 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
